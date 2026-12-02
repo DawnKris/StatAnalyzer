@@ -14,6 +14,12 @@ find_package(Qt6 REQUIRED COMPONENTS Widgets Charts)
 
 add_executable(StatAnalyzer
     src/main.cpp
+
+    src/ui/MainWindow.h
+    src/ui/MainWindow.cpp
+
+    src/ui/AnalysisPage.h
+    src/ui/AnalysisPage.cpp
 )
 
 target_link_libraries(StatAnalyzer PRIVATE

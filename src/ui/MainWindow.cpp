@@ -1,0 +1,54 @@
+#include "MainWindow.h"
+#include "AnalysisPage.h"
+
+#include <QWidget>
+#include <QTabWidget>
+#include <QVBoxLayout>
+#include <QLabel>
+#include <QFont>
+#include <QStatusBar>
+
+MainWindow::MainWindow(QWidget *parent)
+    : QMainWindow(parent)
+{
+    setWindowTitle("StatAnalyzer");
+    resize(1200, 800);
+    setMinimumSize(900, 600);
+
+    auto *central = new QWidget(this);
+    auto *layout = new QVBoxLayout(central);
+
+    // Общий заголовок приложения
+    auto *header = new QLabel(
+        "Статистический анализ данных",
+        central
+    );
+
+    QFont headerFont = header->font();
+    headerFont.setPointSize(20);
+    headerFont.setBold(true);
+
+    header->setFont(headerFont);
+    header->setAlignment(Qt::AlignCenter);
+
+    layout->addWidget(header);
+
+    // Вкладки индивидуальных заданий
+    auto *tabs = new QTabWidget(central);
+
+    tabs->addTab(
+        new AnalysisPage("Анализ преступности в России"),
+        "Преступность"
+    );
+
+    tabs->addTab(
+        new AnalysisPage("Анализ инфекционных заболеваний в России"),
+        "Инфекционные заболевания"
+    );
+
+    layout->addWidget(tabs, 1);
+
+    setCentralWidget(central);
+
+    statusBar()->showMessage("Готово к работе");
+}
