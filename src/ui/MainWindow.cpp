@@ -13,7 +13,7 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
 {
-    setWindowTitle("StatAnalyzer — анализ и прогнозирование");
+    setWindowTitle("StatAnalyzer — статистика и прогнозирование");
     resize(1200, 800);
     setMinimumSize(900, 600);
 
@@ -22,7 +22,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     // Общий заголовок приложения
     auto *header = new QLabel(
-        "Статистический анализ и прогнозирование данных",
+        "StatAnalyzer — статистический анализ и прогнозирование",
         central
     );
 
@@ -52,5 +52,5 @@ MainWindow::MainWindow(QWidget *parent)
 
     setCentralWidget(central);
 
-    statusBar()->showMessage("Готово к работе");
+    statusBar()->showMessage("Для начала анализа выберите CSV-файл");
 }
