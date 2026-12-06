@@ -15,6 +15,11 @@ find_package(Qt6 REQUIRED COMPONENTS Widgets Charts)
 add_executable(StatAnalyzer
     src/main.cpp
 
+    src/domain/StatisticsSeries.h
+    src/domain/StatisticsSeries.cpp
+    src/domain/StatisticsData.h
+    src/domain/StatisticsData.cpp
+
     src/ui/MainWindow.h
     src/ui/MainWindow.cpp
 
