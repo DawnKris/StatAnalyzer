@@ -20,6 +20,9 @@ add_executable(StatAnalyzer
     src/domain/StatisticsData.h
     src/domain/StatisticsData.cpp
 
+    src/infrastructure/CsvReader.h
+    src/infrastructure/CsvReader.cpp
+
     src/ui/MainWindow.h
     src/ui/MainWindow.cpp
 
