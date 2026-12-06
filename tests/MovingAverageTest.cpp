@@ -1,4 +1,5 @@
 #include <gtest/gtest.h>
+#include <stdexcept>
 
 #include "../src/application/MovingAverage.h"
 
@@ -96,4 +97,64 @@ TEST(MovingAverageTest, DoesNotModifyOriginalData)
     calculator.forecast(values, 2, 5);
 
     EXPECT_EQ(values, original);
+}
+
+TEST(MovingAverageTest, RejectsEmptySeries)
+{
+    MovingAverage calculator;
+
+    EXPECT_THROW(
+        calculator.forecast({}, 3, 5),
+        std::invalid_argument
+    );
+}
+
+TEST(MovingAverageTest, RejectsZeroWindowSize)
+{
+    MovingAverage calculator;
+
+    EXPECT_THROW(
+        calculator.forecast({10.0, 20.0, 30.0}, 0, 5),
+        std::invalid_argument
+    );
+}
+
+TEST(MovingAverageTest, RejectsNegativeWindowSize)
+{
+    MovingAverage calculator;
+
+    EXPECT_THROW(
+        calculator.forecast({10.0, 20.0, 30.0}, -2, 5),
+        std::invalid_argument
+    );
+}
+
+TEST(MovingAverageTest, RejectsOversizedWindow)
+{
+    MovingAverage calculator;
+
+    EXPECT_THROW(
+        calculator.forecast({10.0, 20.0, 30.0}, 4, 5),
+        std::invalid_argument
+    );
+}
+
+TEST(MovingAverageTest, RejectsZeroForecastPeriods)
+{
+    MovingAverage calculator;
+
+    EXPECT_THROW(
+        calculator.forecast({10.0, 20.0, 30.0}, 2, 0),
+        std::invalid_argument
+    );
+}
+
+TEST(MovingAverageTest, RejectsNegativeForecastPeriods)
+{
+    MovingAverage calculator;
+
+    EXPECT_THROW(
+        calculator.forecast({10.0, 20.0, 30.0}, 2, -5),
+        std::invalid_argument
+    );
 }
