@@ -1,6 +1,7 @@
 #include "MainWindow.h"
 #include "AnalysisPage.h"
 #include "CrimeAnalysisPage.h"
+#include "DiseaseAnalysisPage.h"
 
 #include <QWidget>
 #include <QTabWidget>
@@ -12,7 +13,7 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
 {
-    setWindowTitle("StatAnalyzer. Cтатистика по России");
+    setWindowTitle("StatAnalyzer — статистика и прогнозирование");
     resize(1200, 800);
     setMinimumSize(900, 600);
 
@@ -21,7 +22,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     // Общий заголовок приложения
     auto *header = new QLabel(
-        "Информационно-аналитическая система StatAnalyzer",
+        "StatAnalyzer — статистический анализ и прогнозирование",
         central
     );
 
@@ -43,7 +44,7 @@ MainWindow::MainWindow(QWidget *parent)
     );
 
     tabs->addTab(
-        new AnalysisPage("Анализ инфекционных заболеваний в России"),
+        new DiseaseAnalysisPage(),
         "Инфекционные заболевания"
     );
 
