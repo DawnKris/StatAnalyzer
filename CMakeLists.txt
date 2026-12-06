@@ -22,6 +22,8 @@ add_executable(StatAnalyzer
 
     src/infrastructure/CsvReader.h
     src/infrastructure/CsvReader.cpp
+    src/application/MovingAverage.h
+    src/application/MovingAverage.cpp
 
     src/ui/MainWindow.h
     src/ui/MainWindow.cpp
@@ -34,3 +36,23 @@ target_link_libraries(StatAnalyzer PRIVATE
     Qt6::Widgets
     Qt6::Charts
 )
+
+include(CTest)
+
+if(BUILD_TESTING)
+    find_package(GTest REQUIRED)
+
+    add_executable(StatAnalyzerTests
+        tests/MovingAverageTest.cpp
+        src/application/MovingAverage.h
+        src/application/MovingAverage.cpp
+    )
+
+    target_link_libraries(StatAnalyzerTests PRIVATE
+        GTest::gtest_main
+    )
+
+    include(GoogleTest)
+
+    gtest_discover_tests(StatAnalyzerTests)
+endif()
