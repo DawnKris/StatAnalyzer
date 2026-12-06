@@ -1,6 +1,7 @@
 #include "MainWindow.h"
 #include "AnalysisPage.h"
 #include "CrimeAnalysisPage.h"
+#include "DiseaseAnalysisPage.h"
 
 #include <QWidget>
 #include <QTabWidget>
@@ -43,7 +44,7 @@ MainWindow::MainWindow(QWidget *parent)
     );
 
     tabs->addTab(
-        new AnalysisPage("Анализ инфекционных заболеваний в России"),
+        new DiseaseAnalysisPage(),
         "Инфекционные заболевания"
     );
 
