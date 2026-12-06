@@ -32,6 +32,9 @@ add_executable(StatAnalyzer
 
     src/ui/AnalysisPage.h
     src/ui/AnalysisPage.cpp
+
+    src/ui/CrimeAnalysisPage.h
+    src/ui/CrimeAnalysisPage.cpp
 )
 
 target_link_libraries(StatAnalyzer PRIVATE
