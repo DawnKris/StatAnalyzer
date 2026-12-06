@@ -15,14 +15,26 @@ find_package(Qt6 REQUIRED COMPONENTS Widgets Charts)
 add_executable(StatAnalyzer
     src/main.cpp
 
+    src/domain/StatisticsSeries.h
+    src/domain/StatisticsSeries.cpp
+    src/domain/StatisticsData.h
+    src/domain/StatisticsData.cpp
+
+    src/infrastructure/CsvReader.h
+    src/infrastructure/CsvReader.cpp
     src/application/MovingAverage.h
     src/application/MovingAverage.cpp
+    src/application/DeclineAnalyzer.h
+    src/application/DeclineAnalyzer.cpp
 
     src/ui/MainWindow.h
     src/ui/MainWindow.cpp
 
     src/ui/AnalysisPage.h
     src/ui/AnalysisPage.cpp
+
+    src/ui/CrimeAnalysisPage.h
+    src/ui/CrimeAnalysisPage.cpp
 )
 
 target_link_libraries(StatAnalyzer PRIVATE
@@ -37,8 +49,18 @@ if(BUILD_TESTING)
 
     add_executable(StatAnalyzerTests
         tests/MovingAverageTest.cpp
+        tests/DeclineAnalyzerTest.cpp
+
         src/application/MovingAverage.h
         src/application/MovingAverage.cpp
+
+        src/application/DeclineAnalyzer.h
+        src/application/DeclineAnalyzer.cpp
+
+        src/domain/StatisticsSeries.h
+        src/domain/StatisticsSeries.cpp
+        src/domain/StatisticsData.h
+        src/domain/StatisticsData.cpp
     )
 
     target_link_libraries(StatAnalyzerTests PRIVATE

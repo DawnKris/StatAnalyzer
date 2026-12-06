@@ -3,6 +3,8 @@
 #include <QWidget>
 #include <QString>
 
+#include "../domain/StatisticsData.h"
+
 class QLabel;
 class QPushButton;
 class QTableWidget;
@@ -18,6 +20,10 @@ public:
     );
 
 protected:
+    virtual QString analyzeData() const;
+
+    StatisticsData data_;
+
     QLabel *fileLabel_;
     QPushButton *openButton_;
     QTableWidget *table_;
@@ -26,4 +32,10 @@ protected:
     QSpinBox *forecastYearsSpinBox_;
     QPushButton *forecastButton_;
     QLabel *resultLabel_;
+
+private:
+    void openFile();
+    void updateTable();
+    void updateChart(bool showForecast);
+    void calculateForecast();
 };

@@ -1,5 +1,6 @@
 #include "MainWindow.h"
 #include "AnalysisPage.h"
+#include "CrimeAnalysisPage.h"
 
 #include <QWidget>
 #include <QTabWidget>
@@ -37,7 +38,7 @@ MainWindow::MainWindow(QWidget *parent)
     auto *tabs = new QTabWidget(central);
 
     tabs->addTab(
-        new AnalysisPage("Анализ преступности в России"),
+        new CrimeAnalysisPage(),
         "Преступность"
     );
 
