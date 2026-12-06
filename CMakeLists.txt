@@ -24,6 +24,8 @@ add_executable(StatAnalyzer
     src/infrastructure/CsvReader.cpp
     src/application/MovingAverage.h
     src/application/MovingAverage.cpp
+    src/application/DeclineAnalyzer.h
+    src/application/DeclineAnalyzer.cpp
 
     src/ui/MainWindow.h
     src/ui/MainWindow.cpp
