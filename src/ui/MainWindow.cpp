@@ -13,7 +13,7 @@
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
 {
-    setWindowTitle("StatAnalyzer");
+    setWindowTitle("StatAnalyzer — анализ и прогнозирование");
     resize(1200, 800);
     setMinimumSize(900, 600);
 
@@ -22,7 +22,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     // Общий заголовок приложения
     auto *header = new QLabel(
-        "Статистический анализ данных",
+        "Статистический анализ и прогнозирование данных",
         central
     );
 
